@@ -1,0 +1,25 @@
+services:
+  whistlesafe:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"   # bind to localhost only — put Nginx/Caddy in front
+    volumes:
+      - whistlesafe_data:/app/data   # persists the SQLite database across restarts
+    environment:
+      # Required — copy from public_key.txt after running generate_keys.py
+      WHISTLESAFE_PUBLIC_KEY: ${WHISTLESAFE_PUBLIC_KEY}
+
+      # Optional — set to enable /api/admin/* endpoints for the journalist
+      WHISTLESAFE_ADMIN_TOKEN: ${WHISTLESAFE_ADMIN_TOKEN:-}
+
+      # Optional — comma-separated allowed origins for CORS (default: localhost:8000)
+      WHISTLESAFE_CORS_ORIGINS: ${WHISTLESAFE_CORS_ORIGINS:-http://localhost:8000}
+    read_only: true              # container filesystem is read-only except volumes
+    tmpfs:
+      - /tmp                     # allow writes to /tmp only
+    security_opt:
+      - no-new-privileges:true   # prevent privilege escalation inside container
+
+volumes:
+  whistlesafe_data:

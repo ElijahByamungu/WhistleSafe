@@ -1,0 +1,28 @@
+# Private keys — NEVER commit these
+keys.json
+*.pem
+*.key
+
+# Database — contains submissions, keep off git
+data/
+*.db
+*.sqlite
+
+# Generated clean files from metadata stripping
+*.clean.*
+decrypted_*/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
