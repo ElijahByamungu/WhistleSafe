@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WhistleSafe — Journalist Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="journalist.css" />
+</head>
+<body class="j-body">
+
+<!-- ══════════════════════════════════════════════════════════════
+     AUTH SCREEN
+══════════════════════════════════════════════════════════════ -->
+<div class="j-auth" id="j-auth">
+  <div class="j-auth-card card">
+    <div class="j-auth-brand">
+      <span class="j-brand-dot" aria-hidden="true"></span>
+      <span class="j-brand-name">WhistleSafe</span>
+    </div>
+    <p class="j-auth-subtitle">Journalist Portal</p>
+
+    <form id="auth-form" novalidate autocomplete="off">
+      <div class="field" style="margin-bottom:var(--sp-4)">
+        <label class="field-label" for="token-input">Admin token</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="token-input"
+            class="input input--mono"
+            placeholder="Bearer token"
+            autocomplete="current-password"
+            aria-required="true"
+            aria-describedby="auth-error"
+          />
+          <button type="button" class="input-addon" id="toggle-token" aria-label="Show token">Show</button>
+        </div>
+        <p class="field-error" id="auth-error" hidden role="alert">Invalid token</p>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full" id="auth-btn">
+        <span id="auth-btn-label">Unlock</span>
+        <span id="auth-spinner" class="btn-spinner" hidden aria-hidden="true"></span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════════════════════════════ -->
+<div class="j-shell" id="j-shell" hidden>
+
+  <!-- Sidebar -->
+  <aside class="j-sidebar" aria-label="Dashboard navigation">
+    <div class="j-sidebar-top">
+      <div class="j-brand">
+        <span class="j-brand-dot" aria-hidden="true"></span>
+        <span class="j-brand-name">WhistleSafe</span>
+      </div>
+
+      <nav class="j-nav" aria-label="Main">
+        <button class="j-nav-item j-nav-item--active" data-view="submissions" type="button" id="nav-submissions">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Submissions
+          <span class="j-nav-badge" id="nav-badge" hidden aria-label="new submissions"></span>
+        </button>
+        <button class="j-nav-item" data-view="settings" type="button" id="nav-settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+    </div>
+
+    <div class="j-sidebar-footer">
+      <button class="j-key-pill" id="key-pill-btn" type="button" aria-label="Load private key">
+        <span class="j-key-dot" id="key-dot" aria-hidden="true"></span>
+        <span class="j-key-label font-mono" id="key-label">No private key</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="j-main">
+
+    <!-- ── VIEW: SUBMISSIONS ── -->
+    <div id="view-submissions">
+
+      <!-- Private key banner -->
+      <div class="j-key-banner" id="key-banner">
+        <div class="j-key-banner-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span id="key-banner-text">Private key not loaded — messages cannot be decrypted</span>
+        </div>
+        <button class="btn btn--sm j-key-banner-btn" id="key-banner-btn" type="button">Load key →</button>
+      </div>
+
+      <!-- Header -->
+      <div class="j-page-header">
+        <div>
+          <h1 class="j-page-title">Submissions</h1>
+          <p class="j-page-sub" id="submissions-sub" aria-live="polite"></p>
+        </div>
+        <div class="j-header-actions">
+          <!-- Filter pills -->
+          <div class="j-filters" role="group" aria-label="Filter by status">
+            <button class="j-filter j-filter--active" data-filter="all" type="button">All</button>
+            <button class="j-filter" data-filter="new"     type="button">New</button>
+            <button class="j-filter" data-filter="read"    type="button">Read</button>
+            <button class="j-filter" data-filter="replied" type="button">Replied</button>
+          </div>
+          <button class="btn btn--outline btn--sm" id="refresh-btn" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-3.5"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- List area -->
+      <div class="j-list-wrap">
+        <div class="j-empty" id="list-empty" hidden>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <p>No submissions yet.</p>
+        </div>
+        <div class="j-error" id="list-error" hidden role="alert">
+          <p id="list-error-msg">Failed to load submissions.</p>
+        </div>
+        <div class="j-list" id="submissions-list" role="list" aria-label="Submissions"></div>
+      </div>
+
+    </div><!-- /view-submissions -->
+
+    <!-- ── VIEW: SETTINGS ── -->
+    <div id="view-settings" hidden>
+      <div class="j-page-header">
+        <h1 class="j-page-title">Settings</h1>
+      </div>
+      <div class="j-settings-wrap">
+
+        <div class="j-settings-group">
+          <h2 class="j-settings-group-title">Private key</h2>
+          <div class="j-settings-row">
+            <span class="j-settings-label">Status</span>
+            <span class="j-settings-value font-mono" id="settings-key-status">Not loaded</span>
+          </div>
+          <div class="j-settings-row">
+            <span class="j-settings-label">Storage</span>
+            <span class="j-settings-value font-mono">In-memory only — cleared on tab close</span>
+          </div>
+          <div class="j-settings-row" style="border-bottom:none;padding-top:var(--sp-4)">
+            <button class="btn btn--outline btn--sm" id="settings-load-key" type="button">Load private key</button>
+            <button class="btn btn--ghost btn--sm" id="settings-clear-key" type="button" style="margin-left:var(--sp-3);color:var(--danger)">Clear key</button>
+          </div>
+        </div>
+
+        <div class="j-settings-group">
+          <h2 class="j-settings-group-title">Session</h2>
+          <div class="j-settings-row">
+            <span class="j-settings-label">Admin token</span>
+            <span class="j-settings-value font-mono">In-memory only</span>
+          </div>
+          <div class="j-settings-row" style="border-bottom:none;padding-top:var(--sp-4)">
+            <button class="btn btn--ghost btn--sm" id="signout-btn" type="button" style="color:var(--text-secondary)">Sign out</button>
+          </div>
+        </div>
+
+        <div class="j-settings-group">
+          <h2 class="j-settings-group-title">Cryptography</h2>
+          <div class="j-settings-row">
+            <span class="j-settings-label">Algorithm</span>
+            <span class="j-settings-value font-mono">XSalsa20-Poly1305 (NaCl)</span>
+          </div>
+          <div class="j-settings-row">
+            <span class="j-settings-label">Decryption</span>
+            <span class="j-settings-value font-mono">Client-side only</span>
+          </div>
+          <div class="j-settings-row" style="border-bottom:none">
+            <span class="j-settings-label">Server sees</span>
+            <span class="j-settings-value font-mono">Ciphertext only — never plaintext</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /view-settings -->
+
+  </div><!-- /j-main -->
+</div><!-- /j-shell -->
+
+<!-- ══════════════════════════════════════════════════════════════
+     DETAIL PANEL (slides in from right)
+══════════════════════════════════════════════════════════════ -->
+<div class="j-overlay" id="j-overlay" aria-hidden="true"></div>
+
+<aside class="j-panel" id="j-panel" role="dialog" aria-modal="true"
+       aria-label="Submission detail" hidden>
+
+  <div class="j-panel-header">
+    <div>
+      <p class="j-panel-codename font-mono" id="panel-codename">—</p>
+      <p class="j-panel-meta" id="panel-meta"></p>
+    </div>
+    <button class="j-panel-close" id="panel-close" type="button" aria-label="Close panel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="j-panel-body">
+
+    <!-- Status -->
+    <div id="panel-badge-wrap"></div>
+
+    <hr class="j-divider" />
+
+    <!-- Decrypt -->
+    <div class="j-panel-section">
+      <h3 class="j-panel-section-title">Message</h3>
+      <button class="btn btn--primary btn--full" id="decrypt-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+        <span id="decrypt-btn-label">Decrypt message</span>
+        <span id="decrypt-spinner" class="btn-spinner" hidden aria-hidden="true"></span>
+      </button>
+      <div class="j-decrypted-msg" id="decrypted-msg" hidden aria-live="polite"></div>
+    </div>
+
+    <hr class="j-divider" />
+
+    <!-- Reply -->
+    <div class="j-panel-section">
+      <h3 class="j-panel-section-title">Send a reply</h3>
+      <p class="j-reply-notice">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Replies are stored as plaintext. End-to-end encrypted replies are planned.
+      </p>
+
+      <div class="j-existing-reply" id="existing-reply" hidden>
+        <p class="j-existing-reply-label">Current reply</p>
+        <p class="j-existing-reply-text font-mono" id="existing-reply-text"></p>
+      </div>
+
+      <textarea
+        id="reply-input"
+        class="input j-reply-textarea"
+        rows="4"
+        placeholder="Type your reply to the source…"
+        maxlength="2000"
+        aria-label="Reply to source"
+      ></textarea>
+
+      <p class="form-error-banner" id="reply-error" hidden role="alert"></p>
+
+      <button class="btn btn--outline btn--full" id="send-reply-btn" type="button"
+              style="margin-top:var(--sp-3)">
+        <span id="reply-btn-label">Send reply</span>
+        <span id="reply-spinner" class="btn-spinner" hidden aria-hidden="true"></span>
+      </button>
+    </div>
+
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════════════
+     KEY LOADING MODAL
+══════════════════════════════════════════════════════════════ -->
+<div class="j-modal-overlay" id="key-modal-overlay" hidden aria-hidden="true">
+  <div class="j-modal card" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
+    <h2 class="j-modal-title" id="key-modal-title">Load private key</h2>
+    <p class="j-modal-desc">
+      Paste the <code>private_key</code> value from <code>keys.json</code>.
+      It will be held in memory for this session only and never sent to the server.
+    </p>
+    <textarea
+      id="key-input"
+      class="input input--mono j-key-textarea"
+      rows="3"
+      placeholder="Paste base64 private key here…"
+      autocomplete="off"
+      spellcheck="false"
+    ></textarea>
+    <p class="form-error-banner" id="key-error" hidden role="alert"></p>
+    <div class="j-modal-actions">
+      <button class="btn btn--primary" id="key-load-btn" type="button">Load</button>
+      <button class="btn btn--ghost" id="key-cancel-btn" type="button"
+              style="color:var(--text-secondary)">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/tweetnacl.min.js"></script>
+<script src="js/tweetnacl-util.js"></script>
+<script src="js/crypto.js"></script>
+<script src="js/journalist.js"></script>
+</body>
+</html>
