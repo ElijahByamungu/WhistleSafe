@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WhistleSafe — Submission received</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<div class="hero-vignette" aria-hidden="true"></div>
+
+<main class="confirm-wrap" role="main">
+
+  <div class="confirm-card" id="confirm-card">
+
+    <!-- Animated checkmark -->
+    <div class="confirm-checkmark-wrap" aria-hidden="true">
+      <svg class="confirm-checkmark" viewBox="0 0 52 52" fill="none">
+        <circle class="checkmark-circle" cx="26" cy="26" r="23"
+                stroke="var(--accent)" stroke-width="2"/>
+        <path class="checkmark-tick" d="M14 26l9 9 16-16"
+              stroke="var(--accent)" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h1 class="confirm-headline">Submission received.</h1>
+    <p class="confirm-sub">Save your credentials now. This page will not show them again.</p>
+
+    <!-- Codename -->
+    <div>
+      <span class="cred-label">Codename</span>
+      <div class="cred-block">
+        <div>
+          <span class="cred-value font-mono" id="codename-display">—</span>
+        </div>
+        <button class="copy-btn" id="copy-codename" type="button" aria-label="Copy codename">
+          <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               style="display:none">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Passphrase -->
+    <div>
+      <span class="cred-label">Passphrase</span>
+      <div class="cred-block">
+        <div>
+          <span class="cred-value font-mono" id="passphrase-display">—</span>
+        </div>
+        <button class="copy-btn" id="copy-passphrase" type="button" aria-label="Copy passphrase">
+          <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <svg class="check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+               style="display:none">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Warning -->
+    <div class="warning-banner" role="alert">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <p class="warning-banner-text">
+        These credentials cannot be recovered.
+        Write them down or print this page.
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="confirm-actions">
+      <button class="btn btn--outline btn--full" id="print-btn" type="button">
+        Print credentials
+      </button>
+      <a href="return.html" class="btn btn--ghost btn--full" style="justify-content:center;color:var(--text-secondary)">
+        Check for a reply later →
+      </a>
+    </div>
+
+  </div><!-- /confirm-card -->
+
+</main>
+
+<!-- Print-only sheet — hidden on screen, shown on print -->
+<div class="print-only" id="print-sheet" aria-hidden="true">
+  <h1>WhistleSafe — Submission Credentials</h1>
+  <p>Keep this page private. Do not photograph, share, or store digitally.</p>
+  <dl>
+    <dt>Codename</dt>
+    <dd id="print-codename"></dd>
+    <dt>Passphrase</dt>
+    <dd id="print-passphrase"></dd>
+  </dl>
+  <p style="margin-top:2rem;font-size:0.8rem">
+    Return to <strong id="print-return-url"></strong> to check for a reply.
+  </p>
+</div>
+
+<script src="js/three.min.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/confirm.js"></script>
+</body>
+</html>
