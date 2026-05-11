@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WhistleSafe — Check for a reply</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<div class="hero-vignette" aria-hidden="true"></div>
+
+<a href="index.html" class="return-nav" aria-label="Submit a new tip">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+  </svg>
+  Submit a new tip
+</a>
+
+<main class="return-wrap" role="main">
+
+  <!-- ── FORM STATE ── -->
+  <div class="return-card card" id="form-card">
+    <h1 class="return-title">Check for a reply</h1>
+    <p class="return-sub">Enter the codename and passphrase from your submission.</p>
+
+    <p class="form-error-banner" id="error-msg" hidden role="alert"></p>
+
+    <form id="check-form" novalidate autocomplete="off">
+
+      <div class="field" style="margin-bottom:var(--sp-4)">
+        <label class="field-label" for="codename-input">Codename</label>
+        <input
+          type="text"
+          id="codename-input"
+          class="input input--mono"
+          placeholder="amber-falcon-drifts"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-required="true"
+        />
+      </div>
+
+      <div class="field" style="margin-bottom:var(--sp-6)">
+        <label class="field-label" for="passphrase-input">Passphrase</label>
+        <input
+          type="text"
+          id="passphrase-input"
+          class="input input--mono"
+          placeholder="four random words"
+          autocomplete="off"
+          spellcheck="false"
+          aria-required="true"
+        />
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full" id="check-btn">
+        <span id="check-btn-label">Check</span>
+        <span id="check-spinner" class="btn-spinner" hidden aria-hidden="true"></span>
+      </button>
+
+    </form>
+  </div>
+
+  <!-- ── RESULT: NO REPLY ── -->
+  <div class="return-card card result-state" id="result-waiting" hidden aria-live="polite">
+    <div class="result-icon-wrap result-icon-wrap--waiting" aria-hidden="true">
+      <!-- Shield -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <h2 class="result-title">No reply yet.</h2>
+    <p class="result-sub">Check back later. Your submission was received.</p>
+    <button class="btn btn--ghost" id="try-again-waiting" type="button"
+            style="color:var(--text-secondary);margin-top:var(--sp-2)">
+      ← Try again
+    </button>
+  </div>
+
+  <!-- ── RESULT: REPLIED ── -->
+  <div class="return-card card result-state" id="result-replied" hidden aria-live="polite">
+    <div class="result-icon-wrap result-icon-wrap--replied" aria-hidden="true">
+      <!-- Envelope open (drawn via stroke animation on open) -->
+      <svg id="envelope-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="env-stroke" d="M21.44 6.58l-9.44 6.42L2.56 6.58"/>
+        <rect class="env-stroke" x="2" y="4" width="20" height="16" rx="2"/>
+      </svg>
+    </div>
+    <h2 class="result-title">You have a reply.</h2>
+    <div class="reply-block" aria-label="Journalist's reply">
+      <p class="reply-text font-mono" id="reply-text-el"></p>
+    </div>
+    <button class="btn btn--ghost" id="try-again-replied" type="button"
+            style="color:var(--text-secondary);margin-top:var(--sp-2)">
+      ← Check again
+    </button>
+  </div>
+
+</main>
+
+<script src="js/three.min.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/return.js"></script>
+</body>
+</html>
